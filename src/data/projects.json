@@ -5,7 +5,11 @@
     "category": "code",
     "role": "Team project · Skill Listing & Search",
     "summary": "A web app where users trade skills: list what you can teach or want to learn, get matched, schedule sessions. I built Skill Listing & Search.",
-    "tags": ["SQL", "Database", "Web app"],
+    "tags": [
+      "SQL",
+      "Database",
+      "Web app"
+    ],
     "featured": true,
     "thumb": "/img/projects/skillswap.jpg",
     "screens": [
@@ -33,7 +37,11 @@
     "category": "code",
     "role": "Individual project · React front-end",
     "summary": "A responsive pizza menu and ordering web app. Visitors browse the menu, add pizzas to a cart, check out with a validated form, and follow their order on a live status tracker.",
-    "tags": ["React", "JavaScript", "CSS"],
+    "tags": [
+      "React",
+      "JavaScript",
+      "CSS"
+    ],
     "featured": true,
     "thumb": "/img/projects/pizza-menu.jpg",
     "screens": [
@@ -61,8 +69,14 @@
     ],
     "result": "A responsive React app, deployed on Vercel, where a visitor can go from the menu to a confirmed order. I learned how to lift state up and share it through props, how to update arrays and objects in state, and how to build controlled forms.",
     "links": [
-      { "label": "Live demo", "url": "https://pizza-menu-brown-eight.vercel.app/" },
-      { "label": "Code on GitHub", "url": "https://github.com/25040104-xr/pizza-menu" }
+      {
+        "label": "Live demo",
+        "url": "https://pizza-menu-brown-eight.vercel.app/"
+      },
+      {
+        "label": "Code on GitHub",
+        "url": "https://github.com/25040104-xr/pizza-menu"
+      }
     ]
   },
   {
@@ -71,7 +85,11 @@
     "category": "design",
     "role": "Designer · website, logo, icons, branding",
     "summary": "A four-page campaign website for the Singapore Green Plan 2030, showing how small everyday actions connect to build a greener Singapore.",
-    "tags": ["Adobe Illustrator", "Branding", "Campaign website"],
+    "tags": [
+      "Adobe Illustrator",
+      "Branding",
+      "Campaign website"
+    ],
     "featured": true,
     "thumb": "/img/projects/nature-network-2030.jpg",
     "screens": [
@@ -108,7 +126,11 @@
     "category": "design",
     "role": "Designer · EDM (email newsletter)",
     "summary": "An email newsletter (EDM) for the Singapore Green Plan 2030 that invites residents to join community gardening.",
-    "tags": ["Adobe Illustrator", "EDM", "Campaign"],
+    "tags": [
+      "Adobe Illustrator",
+      "EDM",
+      "Campaign"
+    ],
     "featured": true,
     "thumb": "/img/projects/grow-green.jpg",
     "screens": [
@@ -125,5 +147,131 @@
     ],
     "result": "A final EDM with a clear visual hierarchy and a strong call-to-action: “Find a Community Garden Near You”.",
     "links": []
+  },
+  {
+    "slug": "makan-where",
+    "title": "Makan Where?",
+    "category": "code",
+    "role": "Solo project · Mobile app (React Native)",
+    "summary": "A food-decider app for RP. It lists the stalls in each food court and has a gacha machine that picks one for you.",
+    "tags": [
+      "React Native",
+      "Expo",
+      "Mobile app"
+    ],
+    "featured": true,
+    "thumb": "/img/projects/makan-where.jpg",
+    "screens": [
+      {
+        "src": "/img/projects/makan-where-list.jpg",
+        "caption": "Home: the gacha machine on top, and the stalls grouped by food court (Lawn, North and South)."
+      },
+      {
+        "src": "/img/projects/makan-where-edit.jpg",
+        "caption": "Edit a stall: change its name, food type or food court, add it to favourites, or delete it."
+      },
+      {
+        "src": "/img/projects/makan-where-favourite.jpg",
+        "caption": "Back on the list, a favourite stall shows a heart."
+      }
+    ],
+    "problem": "At RP, my friends and I always stand outside the food court asking each other “eat what?” for 10 minutes. I wanted an app that ends that conversation.",
+    "process": [
+      "Listed the stalls of each RP food court and grouped them with a SectionList. The sections are built from one data array with filter, map and new Set, so a new stall only needs one line in Data.js.",
+      "Built the gacha machine that picks a random stall from all the food courts, with a lock-in button to keep the result.",
+      "Added edit, favourites and delete for every stall.",
+      "Styled the app with StyleSheet and Flexbox, with all colours kept in one file (Colors.js)."
+    ],
+    "result": "A working app that decides for you: turn the machine, get a stall, go and eat. Adding or changing a stall takes one line of data.",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/25040104-xr/makan-where"
+      }
+    ]
+  },
+  {
+    "slug": "ecoloop",
+    "title": "EcoLoop",
+    "category": "code",
+    "role": "Solo project · Mobile app (React Native)",
+    "summary": "A quiz app that teaches you which bin everyday waste goes into: Blue Recycling Bin, General Waste Bin or E-waste Bin.",
+    "tags": [
+      "React Native",
+      "Expo",
+      "Quiz app"
+    ],
+    "featured": false,
+    "thumb": "/img/projects/ecoloop.jpg",
+    "screens": [
+      {
+        "src": "/img/projects/ecoloop-home.jpg",
+        "caption": "The start of the quiz: the theme, and the first question with its picture, hint and bin picker."
+      },
+      {
+        "src": "/img/projects/ecoloop-quiz.jpg",
+        "caption": "Each answered question gets a tick, so you can see what is left."
+      },
+      {
+        "src": "/img/projects/ecoloop-result.jpg",
+        "caption": "The score out of 5, with a message that depends on how you did."
+      }
+    ],
+    "problem": "Recycling is something most of us deal with every day, but it is easy to get wrong. Food-stained packaging and old electronics often end up in the wrong bin.",
+    "process": [
+      "Chose five common items and gave each one a picture and a short hint.",
+      "Built the bin picker under each question and a tick that shows once a question is answered.",
+      "Made the app ask for all five answers before it shows the score, then show a score and feedback message with a try-again option.",
+      "Styled the layout with StyleSheet and Flexbox, with one green theme across the app."
+    ],
+    "result": "A quiz that gives a score out of 5 and helps users learn which bin each item belongs to.",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/25040104-xr/recycle-quiz-app"
+      }
+    ]
+  },
+  {
+    "slug": "cca-track",
+    "title": "ccaTrack",
+    "category": "code",
+    "role": "Team project (3) · Team leader · Browse & Apply",
+    "summary": "A web app where RP students find a CCA, apply, and always know where their application stands.",
+    "tags": [
+      "React",
+      "Frontend",
+      "User testing"
+    ],
+    "featured": true,
+    "thumb": "/img/projects/cca-track.jpg",
+    "screens": [
+      {
+        "src": "/img/projects/cca-track-explore.jpg",
+        "caption": "Explore CCAs: search, filters and a card for each of the 54 CCAs."
+      },
+      {
+        "src": "/img/projects/cca-track-detail.jpg",
+        "caption": "CCA details: what it is, what you will do, commitment and reply time."
+      },
+      {
+        "src": "/img/projects/cca-track-apply.jpg",
+        "caption": "The apply form. A field that is left empty shows a red error message until it is filled in."
+      }
+    ],
+    "problem": "After CCA Fiesta, students apply through different channels and often do not know the status of their application or when they will hear back. CCA excos also manage applicants across scattered forms and apps.",
+    "process": [
+      "Led the team: set up the project, the page navigation and the shared state, and split the work into three parts.",
+      "Built Part A, Browse & Apply: the CCA directory, the details page and the apply form, with search, filters, sorting and form validation.",
+      "Asked two classmates to try it. They wanted pictures and more detail, so I added illustrations, vibe tags and fuller descriptions.",
+      "Connected the form to My Applications so a new application appears there straight away, and blocked duplicate applications."
+    ],
+    "result": "A responsive front-end prototype with all 54 RP CCAs, built by a team of three. I learned to lead a team project and to improve a design from user feedback.",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/25040104-xr/cca-track"
+      }
+    ]
   }
 ]

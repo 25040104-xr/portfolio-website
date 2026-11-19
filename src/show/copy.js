@@ -9,7 +9,7 @@ export const COPY = {
   hello: {
     title: "Hello, I'm XinRui.",
     lines: [
-      "I'm an IT student at Republic Polytechnic. I code and I design.",
+      "I'm a developer and designer. I build web apps and design campaigns.",
       "I'm looking for an IT or software internship from mid-March.",
       "My skills: Python, SQL, JavaScript, HTML, CSS, Git and AI tools.",
     ],

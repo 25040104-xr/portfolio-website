@@ -358,7 +358,7 @@ export default function Show() {
     return (
       <div className="show-fallback">
         <h1>Khoo Xin Rui</h1>
-        <p>Developer and designer. Information Technology student, Republic Polytechnic.</p>
+        <p>Developer and designer. Diploma in Information Technology, Republic Polytechnic.</p>
         {COPY.hello.lines.map((l) => (
           <p key={l}>{l}</p>
         ))}
