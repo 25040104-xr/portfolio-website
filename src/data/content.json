@@ -24,10 +24,10 @@
       {
         "label": "Experience",
         "value": [
-          "Customer service",
-          "Facilitator and diploma ambassador, Republic Polytechnic",
-          "Volunteer with children, MINDS School",
-          "Volunteer with seniors: hands-on AI tools sessions"
+          { "role": "Customer service", "org": "", "when": "", "did": "" },
+          { "role": "Facilitator and diploma ambassador", "org": "Republic Polytechnic", "when": "", "did": "" },
+          { "role": "Volunteer with children", "org": "MINDS School", "when": "", "did": "" },
+          { "role": "Volunteer with seniors", "org": "", "when": "", "did": "Hands-on AI tools sessions." }
         ]
       },
       {
@@ -38,7 +38,8 @@
         "label": "Award",
         "value": "Director's Roll of Honour, AY25/26 Semester 2"
       }
-    ]
+    ],
+    "todo": "TODO: fill in 'when' (a date) and 'did' (one sentence) for each Experience item; confirm the sort dates of the Director's Roll of Honour and iDARE certificates; Bootstrap and Photoshop have no project yet (no 'used' list)."
   },
   "person": {
     "tab": "Beyond work",
@@ -60,43 +61,85 @@
   },
   "stack": {
     "stage": [
-      { "name": "HTML", "note": "The structure of web pages.", "home": true },
-      { "name": "CSS", "note": "Layout and styling.", "home": true },
-      { "name": "JavaScript", "note": "Interactivity: buttons, forms and page updates.", "home": true },
+      {
+        "name": "HTML",
+        "note": "The structure of web pages.",
+        "home": true,
+        "used": ["ccaTrack", "Andy's Pizza Co.", "Behind the curtain"]
+      },
+      {
+        "name": "CSS",
+        "note": "Layout and styling.",
+        "home": true,
+        "used": ["ccaTrack", "Andy's Pizza Co.", "Behind the curtain"]
+      },
+      {
+        "name": "JavaScript",
+        "note": "Interactivity: buttons, forms and page updates.",
+        "home": true,
+        "used": ["ccaTrack", "Andy's Pizza Co.", "Makan Where?", "EcoLoop", "Behind the curtain"]
+      },
       {
         "name": "React",
         "note": "Component-based interfaces: this portfolio and the ccaTrack prototype.",
-        "home": true
+        "home": true,
+        "used": ["ccaTrack", "Andy's Pizza Co.", "Behind the curtain"]
       },
-      { "name": "Bootstrap", "note": "A front-end framework for responsive layouts." }
+      {
+        "name": "Bootstrap",
+        "note": "A front-end framework for responsive layouts."
+      }
     ],
     "design": [
       {
         "name": "UI/UX design",
-        "note": "Visual hierarchy, layouts and calls to action in the Nature Network 2030 website and the Grow Green email newsletter."
+        "note": "Visual hierarchy, layouts and calls to action in the Nature Network 2030 website and the Grow Green email newsletter.",
+        "used": ["Nature Network 2030", "Grow Green, Grow Together", "STILL"]
       },
-      { "name": "Figma", "note": "Interface design and prototyping.", "home": true },
+      {
+        "name": "Figma",
+        "note": "Interface design and prototyping.",
+        "home": true,
+        "used": ["STILL"]
+      },
       {
         "name": "Adobe Illustrator",
         "note": "Logo, icons, layouts and branding for Nature Network 2030 and the Grow Green email newsletter.",
-        "home": true
+        "home": true,
+        "used": ["Nature Network 2030", "Grow Green, Grow Together"]
       },
-      { "name": "Photoshop", "note": "Image editing.", "home": true }
+      {
+        "name": "Photoshop",
+        "note": "Image editing.",
+        "home": true
+      }
     ],
     "backstage": [
       {
         "name": "SQL",
         "note": "Database tables and queries. In SkillSwap: the skill listings and search.",
-        "home": true
+        "home": true,
+        "used": ["SkillSwap", "Behind the curtain (SQLite)"]
       },
-      { "name": "Python", "note": "Python Essential Training (LinkedIn Learning, 2025).", "home": true },
+      {
+        "name": "Python",
+        "note": "Python Essential Training (LinkedIn Learning, 2025).",
+        "home": true,
+        "cert": "Pathways in Python Intensives (NTU)"
+      },
       {
         "name": "Node.js",
-        "note": "Runs the contact form of this portfolio, together with Express and SQLite."
+        "note": "Runs the contact form of this portfolio, together with Express and SQLite.",
+        "used": ["Behind the curtain"]
       }
     ],
     "tools": [
-      { "name": "Git", "note": "Version control, and working in a team on GitHub.", "home": true }
+      {
+        "name": "Git",
+        "note": "Version control, and working in a team on GitHub.",
+        "home": true,
+        "used": ["ccaTrack (team of 3 on GitHub)", "Behind the curtain"]
+      }
     ]
   },
   "certifications": [
@@ -105,31 +148,36 @@
       "issuer": "NTU College of Computing and Data Science",
       "date": "28 Feb 2026",
       "note": "Completed all required workshop sessions in programming fundamentals, problem-solving and algorithmic thinking.",
-      "link": "https://my.achievementstudio.com/portfolio/1336492872/badgeview/62739ad0-e67b-4656-9b72-597e540edfb4"
+      "link": "https://my.achievementstudio.com/portfolio/1336492872/badgeview/62739ad0-e67b-4656-9b72-597e540edfb4",
+      "sort": "2026-02-28"
     },
     {
       "title": "CSS (Basic), Certificate of Accomplishment",
       "issuer": "HackerRank",
       "date": "12 Jun 2026",
       "note": "Passed the HackerRank skill certification test.",
-      "link": "https://www.hackerrank.com/certificates/8621bc54c4ca"
+      "link": "https://www.hackerrank.com/certificates/8621bc54c4ca",
+      "sort": "2026-06-12"
     },
     {
       "title": "Director's Roll of Honour",
       "issuer": "Republic Polytechnic",
-      "date": "AY2025/26, Semester 2"
+      "date": "AY2025/26, Semester 2",
+      "sort": "2026-07"
     },
     {
       "title": "Certificate of Participation: iDARE Entrepreneurial Challenge 2026",
       "issuer": "Republic Polytechnic",
-      "date": "2026"
+      "date": "2026",
+      "sort": "2026-04"
     },
     {
       "title": "Peer Support, Certificate of Achievement",
       "issuer": "Health Promotion Board",
       "date": "23 Oct 2026",
       "note": "One-day training on peer support skills.",
-      "link": "https://letters.gov.sg/6vwst-5bsy5-g7jry-ollqt"
+      "link": "https://letters.gov.sg/6vwst-5bsy5-g7jry-ollqt",
+      "sort": "2026-10-23"
     }
   ]
 }

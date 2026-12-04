@@ -22,7 +22,7 @@ const CURTAIN_POSE_PORTRAIT = { pos: [0, 3.2, 17], look: [0, 3.2, 0] };
 
 const POSES = [
   { pos: [0.5, 1.6, 4.3], look: [-0.7, 1.4, -1.8] }, // 0 Home: me and the microphone
-  { pos: [0.8, 3.35, 3.6], look: [0.6, 3.2, -6.0] }, // 1 Work, stage 1: zoomed OUT, from a little above, so the whole back wall breathes
+  { pos: [-3.7, 2.5, 5.7], look: [-3.7, 2.5, -1.8] }, // 1 Work: I stand small in the bottom-right corner, in the empty space under the DESIGN row
   { pos: [-1.9, 1.5, 2.2], look: [-0.7, 1.4, -1.8] }, // 2 About: close to me, a little to the left so the card does not touch me
   { pos: [0.5, 1.45, 2.7], look: [-0.9, 1.35, -1.8] }, // 3 Contact: close to the microphone
 ];

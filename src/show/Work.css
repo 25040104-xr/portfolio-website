@@ -12,7 +12,7 @@
   inset: 0;
   /* dark, so the cards are easy to read; clear in the empty corner under the DESIGN row, where I stand */
   background: radial-gradient(
-    ellipse 330px 200px at calc(50% + min(396px, 27.5vw)) calc(100% - 150px),
+    ellipse 330px 200px at calc(50% + min(330px, 23vw)) calc(100% - 150px),
     rgba(8, 16, 36, 0) 0%,
     rgba(8, 16, 36, 0) 60%,
     rgba(8, 16, 36, 0.88) 100%
@@ -72,8 +72,8 @@
 
 .show .wgrid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -108,6 +108,7 @@
 }
 
 .show .wshot {
+  position: relative;
   display: block;
   flex: none;
   overflow: hidden;
@@ -128,6 +129,17 @@
 
 .show .wcard:hover .wshot img {
   transform: scale(1.05);
+}
+
+/* the optional looping preview sits on top of the thumbnail; if there is no video file it is not drawn */
+.show .wvideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  background: #0c1530;
 }
 
 .show .wbody {
@@ -182,6 +194,7 @@
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  line-clamp: 2;
   overflow: hidden;
   font-size: 14px;
   line-height: 1.35;
@@ -209,6 +222,47 @@
   font-weight: 700;
 }
 
+/* ===== Case study: the sheet sits on a fully opaque backdrop, so the cards behind never show through ===== */
+.show .case {
+  background: rgb(8, 16, 36);
+}
+
+.case-video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  margin: 0 0 18px;
+  border: 3px solid #0c1530;
+  border-radius: 12px;
+  background: #0c1530;
+}
+
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 2px solid var(--cobalt);
+  border-radius: 999px;
+  color: var(--cobalt);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.case-links a:hover,
+.case-links a:focus-visible {
+  background: var(--cobalt);
+  color: var(--cream);
+}
+
 /* the cards fill the screen, so the nav and the swipe move between acts */
 .show .work-act .cue {
   display: none;
@@ -222,6 +276,7 @@
 
   .show .wgrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
 }
 
@@ -264,6 +319,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .show .wvideo {
+    display: none;
+  }
+
   .show .work-wrap,
   .show .wcard,
   .show .wshot img {

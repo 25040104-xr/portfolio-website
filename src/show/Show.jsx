@@ -87,10 +87,18 @@ function AboutPanel({ onContact }) {
                   <dt>{f.label}</dt>
                   <dd>
                     {Array.isArray(f.value) ? (
-                      <ul>
-                        {f.value.map((v) => (
-                          <li key={v}>{v}</li>
-                        ))}
+                      <ul className="exp">
+                        {f.value.map((v) =>
+                          typeof v === "string" ? (
+                            <li key={v}>{v}</li>
+                          ) : (
+                            <li key={v.role + (v.org || "")}>
+                              <strong>{v.role}</strong>
+                              {(v.org || v.when) && <em>{[v.org, v.when].filter(Boolean).join(" · ")}</em>}
+                              {v.did && <span>{v.did}</span>}
+                            </li>
+                          )
+                        )}
                       </ul>
                     ) : (
                       f.value
@@ -116,9 +124,21 @@ function AboutPanel({ onContact }) {
       {view === "skills" && (
         <div className="about-scroll">
           {groups.map(([label, list]) => (
-            <div key={label} className="skill-row">
-              <span>{label}</span>
-              <p>{list.map((x) => x.name).join(" · ")}</p>
+            <div key={label} className="skill-group">
+              <span className="skill-label">{label}</span>
+              <ul className="skill-uses">
+                {list.map((x) => {
+                  const where = [...(x.used || []), x.cert ? `Certificate: ${x.cert}` : null]
+                    .filter(Boolean)
+                    .join(" · ");
+                  return (
+                    <li key={x.name}>
+                      <b>{x.name}</b>
+                      {where && <span>{where}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           ))}
         </div>
@@ -126,18 +146,20 @@ function AboutPanel({ onContact }) {
 
       {view === "certs" && (
         <ul className="certs about-scroll">
-          {(content.certifications || []).map((c) => (
-            <li key={c.title}>
-              <strong>{c.title}</strong>
-              <em>{[c.issuer, c.date].filter(Boolean).join(" · ")}</em>
-              {c.note && <p>{c.note}</p>}
-              {(c.link || c.image) && (
-                <a className="chip" href={c.link || c.image} target="_blank" rel="noreferrer">
-                  {c.link ? "View credential" : "View certificate"}
-                </a>
-              )}
-            </li>
-          ))}
+          {[...(content.certifications || [])]
+            .sort((x, y) => (y.sort || "").localeCompare(x.sort || ""))
+            .map((c) => (
+              <li key={c.title}>
+                <strong>{c.title}</strong>
+                <em>{[c.issuer, c.date].filter(Boolean).join(" · ")}</em>
+                {c.note && <p>{c.note}</p>}
+                {(c.link || c.image) && (
+                  <a className="chip" href={c.link || c.image} target="_blank" rel="noreferrer">
+                    {c.link ? "View credential" : "View certificate"}
+                  </a>
+                )}
+              </li>
+            ))}
         </ul>
       )}
 
@@ -257,6 +279,7 @@ function ContactPanel() {
         )}
       </form>
       {links}
+      <p className="backstage-note">This form runs backstage: server → database → a Telegram ping to me.</p>
     </>
   );
 }
@@ -286,7 +309,7 @@ export default function Show() {
   // A click (or Enter, or Space) opens it sooner. With reduced motion it opens almost at once.
   useEffect(() => {
     if (!sceneReady || open) return undefined;
-    const t = setTimeout(openCurtain, reduced ? 600 : 3500);
+    const t = setTimeout(openCurtain, reduced ? 600 : 2500);
     return () => clearTimeout(t);
   }, [sceneReady, open, reduced, openCurtain]);
 
@@ -311,7 +334,7 @@ export default function Show() {
   // The bubble appears once the curtain has opened and I have risen
   useEffect(() => {
     if (!open) return undefined;
-    const t = setTimeout(() => setReady(true), reduced ? 0 : instant ? 500 : 3300);
+    const t = setTimeout(() => setReady(true), reduced ? 0 : instant ? 500 : 1200);
     return () => clearTimeout(t);
   }, [open, reduced, instant]);
 
@@ -443,14 +466,12 @@ export default function Show() {
         </nav>
       </header>
 
-      {/* The first thing to read: one line that says what I do, centred on the closed curtain */}
-      {sceneReady && (
-        <p className={open ? "show-tagline gone" : "show-tagline"} aria-hidden={open}>
-          {COPY.tagline[0]} <span>{COPY.tagline[1]}</span>
-        </p>
-      )}
+      {/* The first thing to read, shown at once, before the 3D stage has loaded behind it */}
+      <p className={open ? "show-tagline gone" : "show-tagline"} aria-hidden={open}>
+        {COPY.tagline[0]} <span>{COPY.tagline[1]}</span>
+      </p>
 
-      {!open && sceneReady && (
+      {!open && (
         <>
           <button type="button" className="show-prompt" onClick={openCurtain}>
             {COPY.prompt}

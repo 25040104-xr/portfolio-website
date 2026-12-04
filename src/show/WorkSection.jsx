@@ -1,5 +1,6 @@
 import projects from "../data/projects.json";
 import { WORK_ORDER, WORK_INFO } from "../data/workCards.js";
+import Preview from "./Preview.jsx";
 
 const GROUPS = [
   ["code", "CODE"],
@@ -30,7 +31,11 @@ export default function WorkSection({ active, onOpen, onNext }) {
                 return (
                   <li key={p.slug}>
                     <button type="button" className="wcard" onClick={() => onOpen(p.slug)}>
-                      <span className="wshot">{p.thumb && <img src={p.thumb} alt="" loading="lazy" />}</span>
+                      <span className="wshot">
+                        {p.thumb && <img src={p.thumb} alt="" loading="lazy" />}
+                        {/* an optional looping preview: /previews/<slug>.mp4. Without the file, the image stays. */}
+                        <Preview slug={p.slug} poster={p.thumb} className="wvideo" />
+                      </span>
                       <span className="wbody">
                         <span className="whead">
                           <strong>{p.title}</strong>

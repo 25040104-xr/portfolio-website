@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import projects from "../data/projects.json";
+import Preview from "./Preview.jsx";
 import "./Lightbox.css";
 
 const hide = (e) => {
@@ -18,6 +19,7 @@ export default function CaseStudy({ slug, onClose, onOpen }) {
 
   const p = projects.find((x) => x.slug === slug);
   const shots = (p && p.screens) || [];
+  const links = ((p && p.links) || []).filter((l) => l.url);
   const n = shots.length;
   const siblings = p ? projects.filter((x) => x.category === p.category) : [];
   const next =
@@ -90,7 +92,7 @@ export default function CaseStudy({ slug, onClose, onOpen }) {
 
           <p className="case-kicker">CASE STUDY · {p.category.toUpperCase()}</p>
           <h2 id="case-title">{p.title}</h2>
-          <p className="case-lead">{p.summary}</p>
+          <p className="case-lead">{p.overview || p.summary}</p>
 
           <dl className="case-meta">
             {p.role && (
@@ -99,11 +101,20 @@ export default function CaseStudy({ slug, onClose, onOpen }) {
                 <dd>{p.role}</dd>
               </div>
             )}
+            {p.myPart && (
+              <div>
+                <dt>MY PART</dt>
+                <dd>{p.myPart}</dd>
+              </div>
+            )}
             <div>
               <dt>TOOLS</dt>
               <dd>{p.tags.join(" · ")}</dd>
             </div>
           </dl>
+
+          {/* an optional demo video: /previews/<slug>.mp4, with controls. Without the file, nothing is shown. */}
+          <Preview key={p.slug} slug={p.slug} poster={p.thumb} controls className="case-video" />
 
           {n > 0 && (
             <div className="case-screens">
@@ -151,14 +162,15 @@ export default function CaseStudy({ slug, onClose, onOpen }) {
             </section>
           )}
 
-          {p.links && p.links.length > 0 && (
+          {/* Links: only the ones that have an address. A slot with an empty url (a TODO in projects.json) stays hidden. */}
+          {links.length > 0 && (
             <section>
               <h3>Links</h3>
-              <ul>
-                {p.links.map((l) => (
+              <ul className="case-links">
+                {links.map((l) => (
                   <li key={l.url}>
                     <a href={l.url} target="_blank" rel="noreferrer">
-                      {l.label}
+                      {l.label} ↗
                     </a>
                   </li>
                 ))}

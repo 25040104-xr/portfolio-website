@@ -62,7 +62,7 @@
 
 /* a long list scrolls inside the panel, and the tabs stay in place */
 .show .about-scroll {
-  max-height: min(calc(100dvh - 340px), 520px);
+  max-height: min(calc(100dvh - 290px), 640px);
   overflow-y: auto;
   margin: 0;
   padding: 0 6px 0 0;
@@ -164,5 +164,88 @@
 
   .show .about-scroll {
     max-height: 34vh;
+  }
+}
+
+/* skills: each skill with the place where I used it */
+.show .skill-group {
+  margin: 0 0 10px;
+}
+
+.show .skill-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #5a6a8f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.show .skill-uses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.show .skill-uses li {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 2px 12px;
+  padding: 3px 0;
+  border-top: 1px solid rgba(23, 42, 82, 0.1);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.show .skill-uses b {
+  color: var(--cobalt);
+  font-size: 15px;
+}
+
+.show .skill-uses span {
+  color: var(--navy);
+}
+
+/* experience: a role, where and when, and one sentence */
+.show .facts-list dd ul.exp {
+  padding-left: 0;
+  list-style: none;
+}
+
+.show .facts-list dd .exp li {
+  margin: 0 0 6px;
+}
+
+.show .facts-list dd .exp strong {
+  display: block;
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.show .facts-list dd .exp em {
+  display: block;
+  color: #5a6a8f;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.show .facts-list dd .exp span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* the small line under the contact form */
+.show .backstage-note {
+  margin: 12px 0 0;
+  color: #5a6a8f;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .show .skill-uses li {
+    grid-template-columns: 1fr;
   }
 }
