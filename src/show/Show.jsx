@@ -1,10 +1,10 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import content from "../data/content.json";
-import projects from "../data/projects.json";
 import profile from "../data/profile.json";
 import { COPY } from "./copy.js";
 import Logo from "./Logo.jsx";
 import CaseStudy from "./CaseStudy.jsx";
+import WorkSection from "./WorkSection.jsx";
 import "./Show.css";
 import "./Work.css";
 import "./Opening.css";
@@ -26,13 +26,18 @@ function webglAvailable() {
 
 const ACTS = ["Home", "Work", "About", "Contact"];
 const OUTFITS = ["hello", "work", "hello", "contact"]; // the costume for each act
-const FILTERS = [
-  ["all", "All"],
-  ["code", "Code"],
-  ["design", "Design"],
-];
-const PER_PAGE = 6; // how many posters one side of the wall shows before it turns the page
 const real = (url) => url && !url.includes("yourname");
+
+// The Home page lists every skill, the same list as About → Skills. Developer first, then Design.
+const names = (list = []) => list.map((x) => x.name);
+const HOME_SKILLS = {
+  Development: [
+    ...names(content.stack.stage),
+    ...names(content.stack.backstage),
+    ...names(content.stack.tools),
+  ],
+  Design: names(content.stack.design),
+};
 
 /* ---------------- About: who I am, in the order a recruiter needs it ---------------- */
 function AboutPanel({ onContact }) {
@@ -42,17 +47,20 @@ function AboutPanel({ onContact }) {
   const s = content.stack;
   const groups = [
     ["Front-end", s.stage],
-    ["Design", s.design || []],
     ["Back-end", s.backstage],
+    ["Tools", s.tools || []],
+    ["Design", s.design || []],
   ];
   const tabs = [
     ["profile", "Profile"],
     ["skills", "Skills"],
+    ["certs", "Certifications"],
     ["person", p.tab],
   ];
 
   return (
     <>
+      <p className="act-label">ACT 3 · THE PERFORMER</p>
       <h2>{COPY.about.title}</h2>
 
       <div className="tabs" role="group" aria-label="About sections">
@@ -71,15 +79,27 @@ function AboutPanel({ onContact }) {
 
       {view === "profile" && (
         <>
-          <p className="lead">{a.summary}</p>
-          <dl className="facts-list">
-            {a.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="about-scroll">
+            <p className="lead">{a.summary}</p>
+            <dl className="facts-list">
+              {a.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>
+                    {Array.isArray(f.value) ? (
+                      <ul>
+                        {f.value.map((v) => (
+                          <li key={v}>{v}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      f.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           <div className="chips">
             {content.resume && (
               <a className="chip fill" href={content.resume} target="_blank" rel="noreferrer">
@@ -104,8 +124,25 @@ function AboutPanel({ onContact }) {
         </div>
       )}
 
+      {view === "certs" && (
+        <ul className="certs about-scroll">
+          {(content.certifications || []).map((c) => (
+            <li key={c.title}>
+              <strong>{c.title}</strong>
+              <em>{[c.issuer, c.date].filter(Boolean).join(" · ")}</em>
+              {c.note && <p>{c.note}</p>}
+              {(c.link || c.image) && (
+                <a className="chip" href={c.link || c.image} target="_blank" rel="noreferrer">
+                  {c.link ? "View credential" : "View certificate"}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
       {view === "person" && (
-        <>
+        <div className="about-scroll">
           <p className="lead">{p.lead}</p>
           <dl className="facts-list">
             {p.traits.map((t) => (
@@ -115,7 +152,7 @@ function AboutPanel({ onContact }) {
               </div>
             ))}
           </dl>
-        </>
+        </div>
       )}
     </>
   );
@@ -181,6 +218,7 @@ function ContactPanel() {
 
   return (
     <>
+      <p className="act-label">ACT 4 · STAGE DOOR</p>
       <h2>{COPY.contact.title}</h2>
       <p>{COPY.contact.note}</p>
       <form onSubmit={submit}>
@@ -234,14 +272,9 @@ export default function Show() {
   const [act, setAct] = useState(0);
   const [outfit, setOutfit] = useState("hello");
   const [blackout, setBlackout] = useState(false);
-  const [category, setCategory] = useState(null); // Work: code | design | null (all)
-  const [page, setPage] = useState(0); // Work: which page of posters, when there are many
-  const [hover, setHover] = useState(null); // Work: the poster under the pointer
   const [openSlug, setOpenSlug] = useState(null); // the case study that is open
   const scrollRef = useRef(null);
   const progress = useRef(0);
-  const pickRef = useRef(null); // the 3D scene fills this in: "which poster is at this point?"
-  const pickFrame = useRef(0);
 
   const openCurtain = useCallback(() => setOpen(true), []);
   // Skip the opening: the curtain is open at once, and I am already on the stage
@@ -249,13 +282,31 @@ export default function Show() {
     setInstant(true);
     setOpen(true);
   }, []);
+  // If nobody clicks, the curtain rises by itself, so that no one is stopped at the door.
+  // A click (or Enter, or Space) opens it sooner. With reduced motion it opens almost at once.
+  useEffect(() => {
+    if (!sceneReady || open) return undefined;
+    const t = setTimeout(openCurtain, reduced ? 600 : 3500);
+    return () => clearTimeout(t);
+  }, [sceneReady, open, reduced, openCurtain]);
+
+  // Enter or Space opens the curtain. When a button has the focus (Skip, say), the button keeps its own key.
+  useEffect(() => {
+    if (open) return undefined;
+    const onKey = (e) => {
+      if ((e.key === "Enter" || e.key === " ") && !(e.target instanceof HTMLButtonElement)) {
+        e.preventDefault();
+        openCurtain();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, openCurtain]);
+
   const onSceneReady = useCallback(() => {
     setTimeout(() => setSceneReady(true), 250);
   }, []);
-  const closeCase = useCallback(() => {
-    setOpenSlug(null);
-    setHover(null);
-  }, []);
+  const closeCase = useCallback(() => setOpenSlug(null), []);
 
   // The bubble appears once the curtain has opened and I have risen
   useEffect(() => {
@@ -306,9 +357,10 @@ export default function Show() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [act]);
 
-  // Leaving Work: nothing is under the pointer any more
+  // The tab title follows the show: a small playful touch that still names me and the page
   useEffect(() => {
-    if (act !== 1) setHover(null);
+    const titles = ["Opening", "Now Showing", "The Performer", "Stage Door"];
+    document.title = `Khoo Xin Rui · ${titles[act] || "Portfolio"}`;
   }, [act]);
 
   const go = useCallback(
@@ -320,39 +372,6 @@ export default function Show() {
     [reduced]
   );
 
-  // How many pages of posters the wall needs for the side(s) now shown
-  const sideCount = (c) => projects.filter((p) => p.category === c).length;
-  const biggest = category ? sideCount(category) : Math.max(sideCount("code"), sideCount("design"));
-  const pages = Math.max(1, Math.ceil(biggest / PER_PAGE));
-
-  // The poster at a point of the screen, if it is not filtered out
-  const posterAt = (x, y) => {
-    const slug = pickRef.current ? pickRef.current(x, y) : null;
-    if (!slug) return null;
-    const p = projects.find((q) => q.slug === slug);
-    if (!p || (category && p.category !== category)) return null;
-    return slug;
-  };
-
-  // On the Work act, the posters on the wall can be pointed at and clicked
-  const onStageMove = (e) => {
-    if (act !== 1 || e.pointerType === "touch") return;
-    if (e.target.closest(".workbar, .kbd-list, .cue")) return;
-    const { clientX, clientY, currentTarget } = e;
-    cancelAnimationFrame(pickFrame.current);
-    pickFrame.current = requestAnimationFrame(() => {
-      const slug = posterAt(clientX, clientY);
-      setHover((h) => (h === slug ? h : slug));
-      currentTarget.style.cursor = slug ? "pointer" : "";
-    });
-  };
-
-  const onStageClick = (e) => {
-    if (act !== 1 || e.target.closest(".workbar, .kbd-list, .cue, button, a")) return;
-    const slug = posterAt(e.clientX, e.clientY);
-    if (slug) setOpenSlug(slug);
-  };
-
   // No 3D on this device: the words and the links are still all here
   if (!gl) {
     return (
@@ -361,6 +380,11 @@ export default function Show() {
         <p>Developer and designer. Diploma in Information Technology, Republic Polytechnic.</p>
         {COPY.hello.lines.map((l) => (
           <p key={l}>{l}</p>
+        ))}
+        {Object.entries(HOME_SKILLS).map(([group, list]) => (
+          <p key={group}>
+            {group}: {list.join(", ")}
+          </p>
         ))}
         <p>
           {profile.email && <a href={`mailto:${profile.email}`}>Email</a>}
@@ -381,8 +405,6 @@ export default function Show() {
     );
   }
 
-  const work = { category, hover, open: openSlug, pickRef, page, perPage: PER_PAGE };
-
   return (
     <div className="show">
       <h1 className="sr-only">Khoo Xin Rui, developer and designer</h1>
@@ -397,7 +419,6 @@ export default function Show() {
             reduced={reduced || instant}
             onOpen={openCurtain}
             onReady={onSceneReady}
-            work={work}
           />
         </Suspense>
       </div>
@@ -440,111 +461,47 @@ export default function Show() {
         </>
       )}
 
-      <main
-        ref={scrollRef}
-        className={open ? "show-scroll on" : "show-scroll"}
-        onPointerMove={onStageMove}
-        onPointerLeave={() => setHover(null)}
-        onClick={onStageClick}
-      >
+      <main ref={scrollRef} className={open ? "show-scroll on" : "show-scroll"}>
         {/* Act 1: Home */}
         <section className="act" aria-label="Home">
           <div className={ready ? "panel side tail in" : "panel side tail"}>
+            <p className="act-label">ACT 1 · OPENING</p>
             <h2>{COPY.hello.title}</h2>
             {COPY.hello.lines.map((l) => (
               <p key={l}>{l}</p>
             ))}
+            <div className="skillrows">
+              {Object.entries(HOME_SKILLS).map(([group, list]) => (
+                <div className="skillrow" key={group}>
+                  <b>{group}</b>
+                  <ul>
+                    {list.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
             <div className="chips">
               <button type="button" className="chip fill" onClick={() => go(1)}>
                 See my work
               </button>
-              <button type="button" className="chip" onClick={() => go(2)}>
-                About me
-              </button>
-              <button type="button" className="chip" onClick={() => go(3)}>
-                Contact me
-              </button>
+              {content.resume && (
+                <a className="chip" href={content.resume} target="_blank" rel="noreferrer">
+                  Resume (PDF)
+                </a>
+              )}
             </div>
           </div>
           {ready && (
             <button type="button" className="cue" onClick={() => go(1)}>
-              Next: Work ↓
+              Next act: Work ↓
             </button>
           )}
         </section>
 
-        {/* Act 2: Work. The posters on the wall are the way in; this bar only filters them. */}
-        <section className="act" aria-label="Work">
-          <div className={act === 1 ? "workbar in" : "workbar"}>
-            <p>Click a poster to read the case study.</p>
-            <div className="chips" role="group" aria-label="Show">
-              {FILTERS.map(([id, label]) => {
-                const n = id === "all" ? projects.length : projects.filter((p) => p.category === id).length;
-                const on = (category || "all") === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    className={on ? "chip fill" : "chip"}
-                    aria-pressed={on}
-                    onClick={() => {
-                      setCategory(id === "all" ? null : id);
-                      setPage(0);
-                    }}
-                  >
-                    {label} ({n})
-                  </button>
-                );
-              })}
-            </div>
-            {pages > 1 && (
-              <div className="pager" role="group" aria-label="Pages of projects">
-                <button
-                  type="button"
-                  className="chip"
-                  disabled={page === 0}
-                  onClick={() => setPage((n) => Math.max(0, n - 1))}
-                  aria-label="Previous page"
-                >
-                  ‹
-                </button>
-                <span>
-                  Page {page + 1} of {pages}
-                </span>
-                <button
-                  type="button"
-                  className="chip"
-                  disabled={page >= pages - 1}
-                  onClick={() => setPage((n) => Math.min(pages - 1, n + 1))}
-                  aria-label="Next page"
-                >
-                  ›
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* For keyboard users: all the posters can be reached with Tab too */}
-          <ul className="kbd-list" aria-label="Projects">
-            {projects.map((p) => (
-              <li key={p.slug}>
-                <button
-                  type="button"
-                  className="chip"
-                  onClick={() => setOpenSlug(p.slug)}
-                  onFocus={() => setHover(p.slug)}
-                  onBlur={() => setHover(null)}
-                >
-                  {p.title}
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          <button type="button" className="cue" onClick={() => go(2)}>
-            Next: About ↓
-          </button>
-        </section>
+        {/* Act 2: Work (its own file: WorkSection.jsx) */}
+        <WorkSection active={act === 1} onOpen={setOpenSlug} onNext={() => go(2)} />
 
         {/* Act 3: About */}
         <section className="act" aria-label="About">
@@ -552,7 +509,7 @@ export default function Show() {
             <AboutPanel onContact={() => go(3)} />
           </div>
           <button type="button" className="cue" onClick={() => go(3)}>
-            Next: Contact ↓
+            Next act: Contact ↓
           </button>
         </section>
 

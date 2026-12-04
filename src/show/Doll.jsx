@@ -282,11 +282,7 @@ function ToyDoll({ outfit, anim }) {
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
-    if (root.current) root.current.position.y = Math.sin(t * 1.7) * 0.012;
-    if (head.current) {
-      head.current.rotation.z = Math.sin(t * 0.8) * 0.04;
-      head.current.rotation.y = Math.sin(t * 0.5) * 0.12;
-    }
+
     if (eyes.current) eyes.current.scale.y = t % 4.3 < 0.12 ? 0.1 : 1;
     if (armWave.current) {
       // a wave once I have risen: this is how I say hello

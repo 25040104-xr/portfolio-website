@@ -273,5 +273,35 @@
         "url": "https://github.com/25040104-xr/cca-track"
       }
     ]
+  },
+  {
+  "slug": "still",
+  "title": "STILL",
+  "category": "design",
+  "role": "Designer · UI/UX (Figma)",
+  "summary": "A website design for STILL, a sustainable clothing store: wireframes for desktop and mobile, with a shop, product pages, a cart and a checkout, linked into a clickable Figma prototype.",
+  "overview": "STILL is a website design for a sustainable clothing store (“Clothes you’re still wearing”). It covers the whole shopping journey on desktop and mobile: Home, Shop, product page, cart, checkout and order confirmation. Every product page also shows the impact of that piece.",
+  "tags": ["Figma", "UI/UX", "Wireframes", "Prototype"],
+  "featured": false,
+  "thumb": "/img/projects/still.jpg",
+    "screens": [
+    { "src": "/img/projects/still-home.jpg", "caption": "Home: the hero, the value points, the categories and the new arrivals." },
+    { "src": "/img/projects/still-shop.jpg", "caption": "Shop: filters for Women, Men, Pre-loved and Accessories, and a note on why pre-loved." },
+    { "src": "/img/projects/still-product.jpg", "caption": "Product page: gallery, size selector and the impact of this piece." },
+    { "src": "/img/projects/still-cart.jpg", "caption": "Cart: change the quantity, see the order summary and carbon-neutral shipping." },
+    { "src": "/img/projects/still-checkout.jpg", "caption": "Checkout: contact, address, delivery options and payment." },
+    { "src": "/img/projects/still-cart-empty.jpg", "caption": "The empty-cart state, with a way back to the collection." }
+  ],
+  "problem": "Design an online store for a sustainable clothing brand, where shoppers can see how each piece is made and what its impact is, and can check out with confidence.",
+  "process": [
+    "Collected inspiration: the calm, open feeling of sky and grass, and clean layouts where the products bring the colour.",
+    "Drew low-fidelity wireframes for Home, Shop, Product detail, Cart and Checkout.",
+    "Chose the type: Barlow Condensed for headings, Instrument Sans for body text and Playfair Display for the brand.",
+    "Built the high-fidelity desktop and mobile screens from reusable components: navbar, buttons with default and hover states, product card, size chip, input field and footer.",
+    "Wrote the copy for nine products, each with an “Impact of this piece” note.",
+    "Linked the screens into a clickable prototype: filter the shop, pick a size, add to cart, check out and see the order confirmed. I also designed the empty cart, a newsletter pop-up and a log-in pop-up."
+  ],
+  "result": "A clickable Figma prototype of the whole shopping journey, on desktop and mobile.",
+  "links": [{ "label": "Figma prototype", "url": "https://www.figma.com/design/FAj0I8Chkmz2F7lMgmG5vh/c218-ca1?node-id=26-401&t=r7GP8DdC4c6kWHDP-1" }]
   }
 ]

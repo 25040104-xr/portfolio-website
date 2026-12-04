@@ -18,7 +18,6 @@
 
 .case-screens .shot:hover img {
   transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(23, 42, 82, 0.38);
 }
 
 .case-screens .shot::after {

@@ -11,14 +11,33 @@
     }
   },
   "about": {
-    "summary": "I'm a developer and designer. I build web applications and design digital campaigns, and I like to listen first before I build.",
+    "summary": "I chose IT to turn an idea into something real that people can use. I design the screens people see and build the code behind them, and I like to listen first before I build.",
     "facts": [
-      { "label": "Studying", "value": "Diploma in Information Technology, Republic Polytechnic (2025–2028)" },
-      { "label": "Looking for", "value": "An IT or software internship, from mid-March" },
-      { "label": "Skills", "value": "Python, SQL, JavaScript, HTML and CSS" },
-      { "label": "Experience", "value": "Customer service, student facilitator and diploma ambassador at RP, and volunteering with children and seniors" },
-      { "label": "Languages", "value": "English and Mandarin" },
-      { "label": "Award", "value": "Director's Roll of Honour, AY25/26 Semester 2" }
+      {
+        "label": "Education",
+        "value": "Diploma in Information Technology, Republic Polytechnic (2025–2028)"
+      },
+      {
+        "label": "Open to",
+        "value": "IT and software internship opportunities"
+      },
+      {
+        "label": "Experience",
+        "value": [
+          "Customer service",
+          "Facilitator and diploma ambassador, Republic Polytechnic",
+          "Volunteer with children, MINDS School",
+          "Volunteer with seniors: hands-on AI tools sessions"
+        ]
+      },
+      {
+        "label": "Languages",
+        "value": "English and Mandarin"
+      },
+      {
+        "label": "Award",
+        "value": "Director's Roll of Honour, AY25/26 Semester 2"
+      }
     ]
   },
   "person": {
@@ -26,24 +45,29 @@
     "lead": "I listen first, and I build what I imagine.",
     "traits": [
       {
-        "label": "Listens first",
+        "label": "Listen first",
         "value": "At MINDS School I adapted each activity to the child's pace. With seniors, I broke AI tools into small, hands-on steps."
       },
       {
-        "label": "Builds what I imagine",
-        "value": "I chose IT to turn an idea into something real that people can use, from a skill-search feature to this portfolio."
+        "label": "Build what I imagine",
+        "value": "I like turning an idea into something real that people can use, from a skill-search feature to this portfolio."
       },
       {
-        "label": "Loves the live moment",
+        "label": "Love the live moment",
         "value": "I follow SEVENTEEN and keep the ticket stubs and photocards from the concerts I attend. Skydiving is next on my list."
       }
     ]
   },
   "stack": {
     "stage": [
-      { "name": "HTML", "note": "The structure of web pages." },
-      { "name": "CSS", "note": "Layout and styling." },
-      { "name": "JavaScript", "note": "Interactivity: buttons, forms and page updates." },
+      { "name": "HTML", "note": "The structure of web pages.", "home": true },
+      { "name": "CSS", "note": "Layout and styling.", "home": true },
+      { "name": "JavaScript", "note": "Interactivity: buttons, forms and page updates.", "home": true },
+      {
+        "name": "React",
+        "note": "Component-based interfaces: this portfolio and the ccaTrack prototype.",
+        "home": true
+      },
       { "name": "Bootstrap", "note": "A front-end framework for responsive layouts." }
     ],
     "design": [
@@ -51,17 +75,61 @@
         "name": "UI/UX design",
         "note": "Visual hierarchy, layouts and calls to action in the Nature Network 2030 website and the Grow Green email newsletter."
       },
-      { "name": "Figma", "note": "Interface design and prototyping." },
+      { "name": "Figma", "note": "Interface design and prototyping.", "home": true },
       {
         "name": "Adobe Illustrator",
-        "note": "Logo, icons, layouts and branding for Nature Network 2030 and the Grow Green email newsletter."
+        "note": "Logo, icons, layouts and branding for Nature Network 2030 and the Grow Green email newsletter.",
+        "home": true
       },
-      { "name": "Photoshop", "note": "Image editing." }
+      { "name": "Photoshop", "note": "Image editing.", "home": true }
     ],
     "backstage": [
-      { "name": "SQL", "note": "Database tables and queries. In SkillSwap: the skill listings and search." },
-      { "name": "Python", "note": "Python Essential Training (LinkedIn Learning, 2025)." },
-      { "name": "Node.js", "note": "Runs the contact form of this portfolio, together with Express and SQLite." }
+      {
+        "name": "SQL",
+        "note": "Database tables and queries. In SkillSwap: the skill listings and search.",
+        "home": true
+      },
+      { "name": "Python", "note": "Python Essential Training (LinkedIn Learning, 2025).", "home": true },
+      {
+        "name": "Node.js",
+        "note": "Runs the contact form of this portfolio, together with Express and SQLite."
+      }
+    ],
+    "tools": [
+      { "name": "Git", "note": "Version control, and working in a team on GitHub.", "home": true }
     ]
-  }
+  },
+  "certifications": [
+    {
+      "title": "Pathways in Python Intensives: Completion",
+      "issuer": "NTU College of Computing and Data Science",
+      "date": "28 Feb 2026",
+      "note": "Completed all required workshop sessions in programming fundamentals, problem-solving and algorithmic thinking.",
+      "link": "https://my.achievementstudio.com/portfolio/1336492872/badgeview/62739ad0-e67b-4656-9b72-597e540edfb4"
+    },
+    {
+      "title": "CSS (Basic), Certificate of Accomplishment",
+      "issuer": "HackerRank",
+      "date": "12 Jun 2026",
+      "note": "Passed the HackerRank skill certification test.",
+      "link": "https://www.hackerrank.com/certificates/8621bc54c4ca"
+    },
+    {
+      "title": "Director's Roll of Honour",
+      "issuer": "Republic Polytechnic",
+      "date": "AY2025/26, Semester 2"
+    },
+    {
+      "title": "Certificate of Participation: iDARE Entrepreneurial Challenge 2026",
+      "issuer": "Republic Polytechnic",
+      "date": "2026"
+    },
+    {
+      "title": "Peer Support, Certificate of Achievement",
+      "issuer": "Health Promotion Board",
+      "date": "23 Oct 2026",
+      "note": "One-day training on peer support skills.",
+      "link": "https://letters.gov.sg/6vwst-5bsy5-g7jry-ollqt"
+    }
+  ]
 }

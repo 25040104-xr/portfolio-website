@@ -1,14 +1,35 @@
 /* ===== About: tabs on top, then a clear list ===== */
 .show .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap; /* the four tabs stay on one line */
+  gap: 6px;
   margin: 2px 0 14px;
 }
 
 .show .tabs .chip {
-  padding: 8px 14px;
+  padding: 8px 12px;
   font-size: 14px;
+  white-space: nowrap;
+}
+
+/* the About card is a little wider, so the four tabs fit on one line */
+.show .panel.side:has(.tabs) {
+  width: min(520px, calc(100vw - 40px));
+}
+
+@media (max-width: 760px) {
+  .show .tabs {
+    flex-wrap: wrap;
+  }
+}
+
+.show .facts-list dd ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.show .facts-list dd li {
+  margin: 0 0 3px;
 }
 
 /* the quick facts: a label on the left, the answer on the right */
@@ -41,7 +62,7 @@
 
 /* a long list scrolls inside the panel, and the tabs stay in place */
 .show .about-scroll {
-  max-height: min(44vh, 400px);
+  max-height: min(calc(100dvh - 340px), 520px);
   overflow-y: auto;
   margin: 0;
   padding: 0 6px 0 0;
@@ -82,6 +103,49 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.45;
+}
+
+/* certifications: one card per certificate */
+.show .certs {
+  list-style: none;
+}
+
+.show .certs li {
+  padding: 12px 0;
+  border-top: 1px solid rgba(23, 42, 82, 0.12);
+}
+
+.show .certs li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.show .certs strong {
+  display: block;
+  color: var(--cobalt);
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.show .certs em {
+  display: block;
+  margin: 2px 0 4px;
+  color: #5a6a8f;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.show .certs p {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.show .certs .chip {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
 }
 
 /* on a short laptop screen, a tall panel scrolls instead of running off the screen */

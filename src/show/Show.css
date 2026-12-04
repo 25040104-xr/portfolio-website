@@ -217,6 +217,21 @@
   height: 100vh;
   height: 100dvh;
   scroll-snap-align: start;
+  scroll-snap-stop: always; /* one swipe or one wheel flick moves one act, never two */
+}
+
+/* the stage word above each heading: ACT 1 · OPENING */
+.act-label {
+  margin: 0 0 6px;
+  color: #b8860b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.workbar .act-label {
+  margin-bottom: 4px;
 }
 
 /* ----- The panels: my speech bubble, and the paper the rest is written on ----- */
@@ -732,7 +747,7 @@
   width: 100%;
   height: auto;
   border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(23, 42, 82, 0.3);
+  border: 1px solid rgba(23, 42, 82, 0.15);
 }
 
 .case-screens figcaption {
@@ -859,4 +874,44 @@
   .prow {
     transition: none;
   }
+}
+
+/* ----- Skills on the Home panel: two small groups of tags ----- */
+.skillrows {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+
+.skillrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.skillrow b {
+  min-width: 96px;
+  color: var(--cobalt);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.skillrow ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skillrow li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(42, 88, 176, 0.1);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
 }

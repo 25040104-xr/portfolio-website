@@ -168,7 +168,7 @@ export default function CaseStudy({ slug, onClose, onOpen }) {
 
           {next && (
             <button type="button" className="case-next" onClick={() => onOpen(next.slug)}>
-              Next project: {next.title} →
+              Next up: {next.title} →
             </button>
           )}
         </article>

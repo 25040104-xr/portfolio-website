@@ -51,19 +51,30 @@
 /* ----- The prompt: it arrives after the stage is lit, and rings spread out of it, which says "tap here" ----- */
 .show-prompt {
   white-space: nowrap; /* one line, also on a narrow phone */
-  animation:
+    animation:
     prompt-in 0.9s ease 0.5s backwards,
-    pulse 2.2s ease-in-out 1.5s infinite;
+    pulse 2.2s ease-in-out 1.5s infinite,
+    glow 2.2s ease-out 1.5s infinite;
 }
 
+/* a soft yellow light spreads out of the button and fades: "click here" */
+@keyframes glow {
+  0% {
+    box-shadow:
+      0 4px 0 rgba(23, 42, 82, 0.35),
+      0 16px 34px rgba(0, 0, 0, 0.5),
+      0 0 0 0 rgba(232, 193, 74, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 4px 0 rgba(23, 42, 82, 0.35),
+      0 16px 34px rgba(0, 0, 0, 0.5),
+      0 0 0 22px rgba(232, 193, 74, 0);
+  }
+}
 .show-prompt::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border: 2px solid rgba(255, 251, 245, 0.7);
-  border-radius: 999px;
-  pointer-events: none;
-  animation: ring 2.2s ease-out 1.5s infinite;
+  content: none; /* no outer ring: the glow below does the job */
 }
 
 @keyframes prompt-in {
@@ -84,26 +95,33 @@
   }
 }
 
-/* ----- Skip the opening: for someone who has no time for it ----- */
 .show-skip {
   position: absolute;
-  left: 50%;
-  bottom: 3vh;
-  z-index: 3;
-  padding: 9px 18px;
-  border: 0;
+  top: 18px;
+  right: 22px;
+  z-index: 4;
+  padding: 11px 20px;
+  border: 2px solid var(--yellow);
   border-radius: 999px;
-  background: rgba(8, 16, 36, 0.62); /* a dark base, so it can be read on the light floor too */
+  background: rgba(8, 16, 36, 0.55); /* a dark base, so it can be read on any background */
   color: var(--cream);
-  font: 600 14px / 1 var(--body);
+  font: 700 15px / 1 var(--body);
   white-space: nowrap;
   cursor: pointer;
-  transform: translateX(-50%);
-  animation: prompt-in 0.9s ease 0.9s backwards;
+  animation: skip-in 0.9s ease 0.9s backwards;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .show-skip:hover {
-  color: var(--yellow);
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+@keyframes skip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
 .show-skip:focus-visible {

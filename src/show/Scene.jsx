@@ -21,14 +21,20 @@ const CURTAIN_POSE = { pos: [0, 2.7, 11.8], look: [0, 3.2, 0] };
 const CURTAIN_POSE_PORTRAIT = { pos: [0, 3.2, 17], look: [0, 3.2, 0] };
 
 const POSES = [
-  { pos: [1.2, 1.6, 4.6], look: [0.0, 1.4, -1.8] }, // 0 Home: me and the microphone
-  { pos: [1.2, 1.9, 5.4], look: [0.3, 2.3, -4.0] }, // 1 Work: zoomed OUT
-  { pos: [-2.4, 1.5, 2.2], look: [-1.3, 1.4, -1.8] }, // 2 About: close to me
+  { pos: [0.5, 1.6, 4.3], look: [-0.7, 1.4, -1.8] }, // 0 Home: me and the microphone
+  { pos: [0.8, 3.35, 3.6], look: [0.6, 3.2, -6.0] }, // 1 Work, stage 1: zoomed OUT, from a little above, so the whole back wall breathes
+  { pos: [-1.9, 1.5, 2.2], look: [-0.7, 1.4, -1.8] }, // 2 About: close to me, a little to the left so the card does not touch me
   { pos: [0.5, 1.45, 2.7], look: [-0.9, 1.35, -1.8] }, // 3 Contact: close to the microphone
 ];
+// Work, second stage: the visitor picked CODE or DESIGN, so the camera comes in close to that side of the wall
+// (the first stage is the wide shot in POSES[1]). x, y, z are the same as in POSES.
+const FOCUS = {
+  code: { pos: [-2.2, 3.5, 1.8], look: [-2.2, 3.6, -6.0] },
+  design: { pos: [3.6, 3.5, 1.8], look: [3.6, 3.6, -6.0] },
+};
 const POSES_PORTRAIT = [
   { pos: [-0.9, 2.2, 8.1], look: [-0.95, 3.0, -1.8] }, // 0 Home: I stand in the lower half, under the speech bubble
-  { pos: [0, 3.6, 7.0], look: [0, 3.6, -6.45] }, // 1 Work: the whole wall, CODE above DESIGN
+  { pos: [0, 3.6, 9.4], look: [0, 3.6, -6.45] }, // 1 Work: the whole wall, CODE above DESIGN
   { pos: [-1.6, 1.7, 5.0], look: [-1.3, 1.3, -1.8] }, // 2 About
   { pos: [0.2, 1.6, 5.0], look: [-0.9, 1.3, -1.8] }, // 3 Contact
 ];
@@ -58,7 +64,7 @@ function Timeline({ open, anim, reduced }) {
 
 /* The camera. It stands in front of the closed curtain and breathes a little,
    glides in when the curtain opens, and then moves between poses as the visitor scrolls. */
-function CameraRig({ anim, progressRef, reduced }) {
+function CameraRig({ anim, progressRef, reduced, work }) {
   const { camera, size } = useThree();
   const pos = useMemo(() => new THREE.Vector3(...CURTAIN_POSE.pos), []);
   const look = useMemo(() => new THREE.Vector3(...CURTAIN_POSE.look), []);
@@ -71,6 +77,8 @@ function CameraRig({ anim, progressRef, reduced }) {
   const tmp = useMemo(() => new THREE.Vector3(), []);
   const mouse = useRef({ x: 0, y: 0 });
   const first = useRef(true);
+  const sel = useRef(0); // 0 = wide shot of the whole wall, 1 = close to the chosen side
+  const side = useRef("code"); // the side we last zoomed to, so that zooming back out leaves from there
 
   // A small parallax with the mouse: the scene has depth. Not on touch screens, not with reduced motion.
   useEffect(() => {
@@ -104,6 +112,20 @@ function CameraRig({ anim, progressRef, reduced }) {
     b.set(...poses[i + 1].look);
     tl.lerpVectors(a, b, s);
 
+    // Work, stage two: once CODE or DESIGN is picked, come in close to that side
+    const cat = work && work.category;
+    if (cat) side.current = cat;
+    const goalSel = cat ? 1 : 0;
+    sel.current = reduced ? goalSel : THREE.MathUtils.damp(sel.current, goalSel, 3, dt);
+    // On a phone the wide shot already fits everything, so only the laptop view zooms in
+    const fc = portrait ? null : FOCUS[side.current];
+    const atWork = easeInOut(THREE.MathUtils.clamp(1 - Math.abs(p - 1), 0, 1));
+    if (fc && sel.current > 0.001) {
+      const m = sel.current * atWork;
+      tp.lerp(a.set(...fc.pos), m);
+      tl.lerp(b.set(...fc.look), m);
+    }
+
     // from the curtain pose to the current pose as the curtain opens
     const e = easeInOut(anim.current.curtain);
     tmp.copy(tp);
@@ -115,12 +137,6 @@ function CameraRig({ anim, progressRef, reduced }) {
     const par = 0.45 + 0.55 * e;
     tp.x += mouse.current.x * 0.35 * par;
     tp.y -= mouse.current.y * 0.15 * par;
-    // and the camera breathes, so that nothing is ever perfectly still
-    if (!reduced) {
-      const t = state.clock.elapsedTime;
-      tp.x += Math.sin(t * 0.35) * 0.1;
-      tp.y += Math.sin(t * 0.27) * 0.04;
-    }
 
     // the first frame starts exactly where the camera should be: no glide from a wrong place
     if (first.current) {
@@ -134,8 +150,10 @@ function CameraRig({ anim, progressRef, reduced }) {
     look.lerp(tl, k);
     camera.position.copy(pos);
     camera.lookAt(look);
+
+    // Zoom: the lens opens a little as we arrive at Work (zoom out) and closes again when we leave
     const w = THREE.MathUtils.clamp(1 - Math.abs(p - 1), 0, 1);
-    const goalFov = portrait ? FOV : FOV + 6 * easeInOut(w);
+    const goalFov = portrait ? FOV : FOV + 2 * easeInOut(w) * (1 - sel.current);
     camera.fov = reduced ? goalFov : THREE.MathUtils.damp(camera.fov, goalFov, 3, dt);
     camera.updateProjectionMatrix();
   });
@@ -143,7 +161,7 @@ function CameraRig({ anim, progressRef, reduced }) {
 }
 
 /* The light cone you can see in the air */
-function Beam({ anim, blackout }) {
+function Beam({ anim, blackout, progressRef }) {
   const mat = useRef();
   const tex = useMemo(() => {
     const c = document.createElement("canvas");
@@ -163,7 +181,10 @@ function Beam({ anim, blackout }) {
   useFrame(() => {
     if (!mat.current) return;
     const on = THREE.MathUtils.smoothstep(anim.current.curtain, 0.35, 0.9);
-    mat.current.opacity = on * (blackout.current ? 0.05 : 1) * 0.45;
+    // In Work the posters must be easy to read, so the beam fades out while we are there
+    const atWork = THREE.MathUtils.clamp(1 - Math.abs(progressRef.current - 1), 0, 1);
+    const clear = 1 - THREE.MathUtils.smoothstep(atWork, 0.1, 0.7);
+    mat.current.opacity = on * (blackout.current ? 0.05 : 1) * 0.45 * clear;
   });
 
   return (
@@ -185,7 +206,7 @@ function Beam({ anim, blackout }) {
 }
 
 /* The spotlight on me. It turns on as the curtain opens, and dims for the quick change. */
-function Spot({ anim, blackout }) {
+function Spot({ anim, blackout, progressRef }) {
   const light = useRef();
   const target = useMemo(() => new THREE.Object3D(), []);
 
@@ -217,7 +238,7 @@ function Spot({ anim, blackout }) {
         shadow-bias={-0.0004}
       />
       <primitive object={target} />
-      <Beam anim={anim} blackout={blackout} />
+      <Beam anim={anim} blackout={blackout} progressRef={progressRef} />
     </>
   );
 }
@@ -241,8 +262,8 @@ export default function Scene({ open, progressRef, outfit, blackout, reduced, on
       <hemisphereLight args={[C.sky, C.navy, HEMI_INTENSITY]} />
 
       <Timeline open={open} anim={anim} reduced={reduced} />
-      <CameraRig anim={anim} progressRef={progressRef} reduced={reduced} />
-      <Spot anim={anim} blackout={black} />
+      <CameraRig anim={anim} progressRef={progressRef} reduced={reduced} work={work} />
+      <Spot anim={anim} blackout={black} progressRef={progressRef} />
 
       <Stage />
       <Posters progressRef={progressRef} work={work} />
